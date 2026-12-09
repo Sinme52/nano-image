@@ -76,13 +76,16 @@ class NanoBananaCli(unittest.TestCase):
     def setUpClass(cls):
         cls.server = HTTPServer(("127.0.0.1", 0), Mock)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
-        cls.env = dict(os.environ, GEMINI_API_KEY="test-key",
+        cls.home = tempfile.TemporaryDirectory()  # keeps the real ~/.gemini_key out of the tests
+        base = {k: v for k, v in os.environ.items() if k not in ("NANOBANANA_API_KEY", "GEMINI_API_KEY")}
+        cls.env = dict(base, NANOBANANA_API_KEY="test-key", HOME=cls.home.name,
                        GEMINI_BASE_URL=f"http://127.0.0.1:{cls.server.server_port}/v1beta",
                        NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
 
     @classmethod
     def tearDownClass(cls):
         cls.server.shutdown()
+        cls.home.cleanup()
 
     def setUp(self):
         Mock.requests.clear()
@@ -236,20 +239,39 @@ class NanoBananaCli(unittest.TestCase):
         self.assertIn("No prompt", json.loads(err)["error"])
         self.assertEqual(Mock.requests, [])
 
+    def no_key_env(self):
+        return {k: v for k, v in self.env.items() if k != "NANOBANANA_API_KEY"}
+
     def test_missing_key(self):
-        env = {k: v for k, v in self.env.items() if k != "GEMINI_API_KEY"}
-        code, _, err = self.run_cli("generate", "--prompt", "x", env=env)
+        code, _, err = self.run_cli("generate", "--prompt", "x", env=self.no_key_env())
         self.assertEqual(code, 1)
         self.assertIn("API key not found", json.loads(err)["error"])
+        self.assertIn(".gemini_key", json.loads(err)["error"])
         self.assertNotIn("test-key", err)
 
-    def test_key_from_dotenv_in_working_dir(self):
-        env = {k: v for k, v in self.env.items() if k != "GEMINI_API_KEY"}
-        (self.dir / ".env").write_text('export GEMINI_API_KEY="dotenv-key"\n')
-        code, out, err = self.run_cli("generate", "--prompt", "x", "--out-dir", str(self.dir), env=env)
+    def test_gemini_api_key_env_also_works(self):
+        env = dict(self.no_key_env(), GEMINI_API_KEY="gemini-key")
+        code, _, err = self.run_cli("generate", "--prompt", "x", "--out-dir", str(self.dir), env=env)
         self.assertEqual(code, 0, err)
-        self.assertEqual(Mock.requests[0]["key"], "dotenv-key")
+        self.assertEqual(Mock.requests[0]["key"], "gemini-key")
+
+    def test_key_from_dotenv_in_working_dir(self):
+        (self.dir / ".env").write_text('export GEMINI_API_KEY="other"\nNANOBANANA_API_KEY="dotenv-key"\n')
+        code, out, err = self.run_cli("generate", "--prompt", "x", "--out-dir", str(self.dir), env=self.no_key_env())
+        self.assertEqual(code, 0, err)
+        self.assertEqual(Mock.requests[0]["key"], "dotenv-key")  # NANOBANANA_API_KEY wins
         self.assertNotIn("dotenv-key", out + err)
+
+    def test_key_from_home_gemini_key(self):
+        key_file = Path(self.home.name) / ".gemini_key"
+        key_file.write_text("NANOBANANA_API_KEY=home-key\n")
+        try:
+            code, out, err = self.run_cli("generate", "--prompt", "x", "--out-dir", str(self.dir), env=self.no_key_env())
+        finally:
+            key_file.unlink()
+        self.assertEqual(code, 0, err)
+        self.assertEqual(Mock.requests[0]["key"], "home-key")
+        self.assertNotIn("home-key", out + err)
 
     def test_api_error_and_blocked_reply(self):
         Mock.reply = (400, {"error": {"code": 400, "message": "bad ratio", "status": "INVALID_ARGUMENT"}})

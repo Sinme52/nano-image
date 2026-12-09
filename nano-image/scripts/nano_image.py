@@ -20,8 +20,8 @@ How the shared options map onto Nano Banana:
   --n           sends one request per image.
 
 Uses the Gemini Interactions API. Standard library only. The API key is read
-from GEMINI_API_KEY, falling back to a .env file in the skill root or the
-working directory. The key is never printed.
+from NANOBANANA_API_KEY (or GEMINI_API_KEY), falling back to a .env file in the
+skill root or the working directory, then ~/.gemini_key. The key is never printed.
 """
 
 import argparse
@@ -38,7 +38,8 @@ import urllib.request
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
-API_KEY_ENV = "GEMINI_API_KEY"
+API_KEY_NAMES = ("NANOBANANA_API_KEY", "GEMINI_API_KEY")  # first one found wins
+HOME_KEY_FILE = ".gemini_key"  # ~/.gemini_key, written as NANOBANANA_API_KEY=...
 BASE_URL_ENV = "GEMINI_BASE_URL"  # override for proxies / local testing
 DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 API_REVISION = "2026-05-20"  # the revision the Nano Banana 3 docs use
@@ -74,6 +75,7 @@ class SkillError(Exception):
 def _key_from_env_file(env_file):
     if not env_file.is_file():
         return None
+    found = {}
     for line in env_file.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -82,25 +84,29 @@ def _key_from_env_file(env_file):
         name = name.strip()
         if name.startswith("export "):
             name = name[len("export "):].strip()
-        if name == API_KEY_ENV:
+        if name in API_KEY_NAMES:
             value = value.strip().strip('"').strip("'")
             if value:
-                return value
+                found[name] = value
+    for name in API_KEY_NAMES:
+        if name in found:
+            return found[name]
     return None
 
 
 def load_api_key():
-    key = os.environ.get(API_KEY_ENV, "").strip()
-    if key:
-        return key
-    candidates = [SKILL_ROOT / ".env", Path.cwd() / ".env"]
+    for name in API_KEY_NAMES:
+        key = os.environ.get(name, "").strip()
+        if key:
+            return key
+    candidates = [SKILL_ROOT / ".env", Path.cwd() / ".env", Path.home() / HOME_KEY_FILE]
     for env_file in candidates:
         key = _key_from_env_file(env_file)
         if key:
             return key
     raise SkillError(
-        f"API key not found. Set the environment variable {API_KEY_ENV}, "
-        f"or put '{API_KEY_ENV}=...' in one of: "
+        f"API key not found. Set the environment variable {API_KEY_NAMES[0]}, "
+        f"or put '{API_KEY_NAMES[0]}=...' in one of: "
         + ", ".join(str(p) for p in candidates)
     )
 

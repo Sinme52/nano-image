@@ -43,9 +43,10 @@ cp -r nano-image ~/.claude/skills/
 
 キーは Google AI Studio で作ります。Nano Banana 3 は Gemini API の有料枠でだけ使えます。キーは次の順に探します。
 
-1. 環境変数 `GEMINI_API_KEY`
+1. 環境変数 `NANOBANANA_API_KEY`（または `GEMINI_API_KEY`）
 2. スキルフォルダ直下の `.env`
 3. スクリプトを実行したディレクトリの `.env`
+4. ホームの `~/.gemini_key`
 
 `.env` の書式は `.env.example` を参照してください。`.env` は `.gitignore` で除外しています。
 

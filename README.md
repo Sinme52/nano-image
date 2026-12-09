@@ -43,9 +43,10 @@ cp -r nano-image ~/.claude/skills/
 
 Create a key in Google AI Studio. Nano Banana 3 is only available on the paid tier of the Gemini API. The key is looked up in this order:
 
-1. The environment variable `GEMINI_API_KEY`
+1. The environment variable `NANOBANANA_API_KEY` (or `GEMINI_API_KEY`)
 2. `.env` in the skill folder
 3. `.env` in the directory the script runs from
+4. `~/.gemini_key` in your home folder
 
 See `.env.example` for the format. `.env` files are ignored by git.
 

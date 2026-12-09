@@ -34,8 +34,8 @@ Google の Gemini API（Interactions API）を `scripts/nano_image.py` から呼
 
 ## 前提
 
-- API キーは環境変数 `GEMINI_API_KEY` から読む。無い場合はスキルフォルダ直下の `.env`、次にスクリプトを実行したディレクトリの `.env` を読む（書式は `GEMINI_API_KEY=...`）。キーは Google AI Studio で作る。キーの値は会話に表示しないこと。ユーザーにチャットへキーを貼ってもらうのも避ける。
-- Nano Banana 3 は Gemini API の**有料枠**でだけ使える（無料枠なし）。
+- API キーは環境変数 `NANOBANANA_API_KEY`（または `GEMINI_API_KEY`）から読む。無い場合は、スキルフォルダ直下の `.env`、スクリプトを実行したディレクトリの `.env`、ホームの `~/.gemini_key` の順に読む（書式は `NANOBANANA_API_KEY=...`）。キーは Google AI Studio で作る。キーの値は会話に表示しないこと。ユーザーにチャットへキーを貼ってもらうのも避ける。
+- Nano Banana 3 は Gemini API の**有料枠**でだけ使える。無料枠のキーでは `429 ... limit: 0 requests per day on Free Tier` が返る。そのときは Google AI Studio で課金を有効にするよう案内する。
 - claude.ai で使う場合、`generativelanguage.googleapis.com` へのネットワーク通信が許可されている必要がある。
 - スクリプトのパスはこの SKILL.md と同じフォルダの `scripts/nano_image.py`。以下 `$SKILL` はこのスキルのフォルダを指す。
 - 作った画像には Google の見えない透かし（SynthID）と C2PA の情報が入る。
@@ -107,5 +107,5 @@ GPT_IMAGE_SCRIPT=$SKILL/scripts/nano_image.py python3 <pose-doll>/scripts/pose2i
 - `Gemini API error 400 INVALID_ARGUMENT` → メッセージを読み、形・形式・背景の指定を直して再実行する。
 - `API returned no image` → 安全フィルタで止められた可能性。理由が書いてあれば伝え、プロンプトの調整案を出す。
 - `Gemini API error 403 PERMISSION_DENIED` → キーが無効か、有料枠になっていない可能性を伝える。
-- `Gemini API error 429 RESOURCE_EXHAUSTED` → レート制限か上限。少し待つか、Google AI Studio の課金・上限を確認するよう伝える。
+- `Gemini API error 429` → `Free Tier` と書いてあれば、キーが無料枠のまま（画像モデルは無料枠で使えない）。Google AI Studio で課金を有効にするよう伝える。それ以外はレート制限か上限なので、少し待つか上限を確認するよう伝える。
 - モデルが存在しない、使えないというエラー → 黙って別のモデルに切り替えず、ユーザーに伝える。
