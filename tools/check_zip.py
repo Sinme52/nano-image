@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Check that nano-image.zip and nano-image-plugin.zip match the nano-image/ skill folder.
+"""Check that nano-image-skill.zip and nano-image.zip match the nano-image/ skill folder.
 
   python3 tools/check_zip.py          check (exit 1 on any problem)
   python3 tools/check_zip.py --build  rebuild both zips from the folder, then check
 
-nano-image.zip         the skill: nano-image/SKILL.md, nano-image/scripts/...
-nano-image-plugin.zip  the same skill as a plugin: .claude-plugin/plugin.json and
-                       skills/nano-image/... (plugin.json takes its name and description
-                       from SKILL.md, and its version and other details from
-                       .claude-plugin/marketplace.json)
+nano-image.zip        the skill as a plugin: .claude-plugin/plugin.json and
+                      skills/nano-image/... (plugin.json takes its name and description
+                      from SKILL.md, and its version and other details from
+                      .claude-plugin/marketplace.json)
+nano-image-skill.zip  the skill alone: nano-image/SKILL.md, nano-image/scripts/...
+                      (for the claude.ai Skills upload)
 
 Checks:
   - each zip holds exactly the expected files (the files in nano-image/ minus .env,
@@ -29,8 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "nano-image"
-ZIP_PATH = ROOT / "nano-image.zip"
-PLUGIN_ZIP_PATH = ROOT / "nano-image-plugin.zip"
+ZIP_PATH = ROOT / "nano-image-skill.zip"
+PLUGIN_ZIP_PATH = ROOT / "nano-image.zip"
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 PLUGIN_FIELDS = ("version", "author", "homepage", "repository", "license", "keywords")
 

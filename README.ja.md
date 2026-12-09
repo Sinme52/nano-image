@@ -24,10 +24,10 @@ nano-image/
 
 ### claude.ai
 
-1. このリポジトリの [`nano-image.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image.zip) をダウンロードする。または `nano-image` フォルダから自分で zip を作る
+1. このリポジトリのスキルの zip [`nano-image-skill.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image-skill.zip) をダウンロードする。または `nano-image` フォルダから自分で zip を作る
 
    ```bash
-   zip -r nano-image.zip nano-image -x '*/.env' '*/__pycache__/*' '*.DS_Store'
+   zip -r nano-image-skill.zip nano-image -x '*/.env' '*/__pycache__/*' '*.DS_Store'
    ```
 
 2. claude.ai の 設定 > 機能 > スキル から zip をアップロード
@@ -50,7 +50,7 @@ Claude Code が 2.1.275 より古いときは、先にマーケットプレイ�
 
 ### プラグインの zip
 
-プラグインの zip を求められる所では、[`nano-image-plugin.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image-plugin.zip) を使います。中身は同じスキルを、プラグインの形にしたものです。
+プラグインの zip を求められる所では、[`nano-image.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image.zip) を使います。中身は同じスキルを、プラグインの形にしたものです。
 
 ```
 .claude-plugin/plugin.json
@@ -124,7 +124,7 @@ Gemini API を模した手元のサーバーに対して、送信内容と保存
 python3 -m unittest discover -s tests
 ```
 
-`nano-image.zip` と `nano-image-plugin.zip` は `nano-image/` フォルダと一致している必要があります。プラグインの `plugin.json` は、名前と説明を `SKILL.md` から、版を `.claude-plugin/marketplace.json` から取ります。`nano-image/` 内を変更したら、`marketplace.json` の版を上げ（入れてあるプラグインが更新されるように）、2 つの zip を作り直して確認し、コミットしてください。
+`nano-image-skill.zip` と `nano-image.zip` は `nano-image/` フォルダと一致している必要があります。プラグインの `plugin.json` は、名前と説明を `SKILL.md` から、版を `.claude-plugin/marketplace.json` から取ります。`nano-image/` 内を変更したら、`marketplace.json` の版を上げ（入れてあるプラグインが更新されるように）、2 つの zip を作り直して確認し、コミットしてください。
 
 ```bash
 python3 tools/check_zip.py --build

@@ -11,8 +11,8 @@ nano-image-outputs/
 
 # Build artifacts; only the skill zip and the plugin zip are committed
 *.zip
+!/nano-image-skill.zip
 !/nano-image.zip
-!/nano-image-plugin.zip
 *.skill
 
 # Python / OS
