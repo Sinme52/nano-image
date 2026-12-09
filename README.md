@@ -110,7 +110,7 @@ GitHub Actions runs the tests and the zip check on every push to `main` and ever
 
 - API usage is billed to your Google account. Roughly $0.034 per image at 1K, $0.11 at 4K and $0.34 at 8K (December 2026).
 - Images carry Google's invisible SynthID watermark and C2PA Content Credentials.
-- The script follows Google's published documentation. If the real API behaves differently, please open an issue.
+- Checked against the real API on 2026-12-09: `generate`, `edit` with a transparent background, and `release --mode upscale`.
 
 ## License
 
