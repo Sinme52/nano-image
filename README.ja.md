@@ -33,6 +33,32 @@ nano-image/
 2. claude.ai の 設定 > 機能 > スキル から zip をアップロード
 3. 設定 > 機能 のネットワーク通信で `generativelanguage.googleapis.com` を許可する
 
+### Claude Code（プラグイン）
+
+このリポジトリはプラグインのマーケットプレイスにもなっています。Claude Code で次を実行します。
+
+```text
+/plugin install nano-image --marketplace Sinme52/nano-image
+```
+
+Claude Code が 2.1.275 より古いときは、先にマーケットプレイスを追加します。
+
+```text
+/plugin marketplace add Sinme52/nano-image
+/plugin install nano-image@nano-image
+```
+
+### プラグインの zip
+
+プラグインの zip を求められる所では、[`nano-image-plugin.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image-plugin.zip) を使います。中身は同じスキルを、プラグインの形にしたものです。
+
+```
+.claude-plugin/plugin.json
+skills/nano-image/SKILL.md
+skills/nano-image/scripts/nano_image.py
+skills/nano-image/.env.example
+```
+
 ### Claude Code（ローカル）
 
 ```bash
@@ -98,7 +124,7 @@ Gemini API を模した手元のサーバーに対して、送信内容と保存
 python3 -m unittest discover -s tests
 ```
 
-`nano-image.zip` は `nano-image/` フォルダと一致している必要があります。`nano-image/` 内を変更したら、zip を作り直して確認し、コミットしてください。
+`nano-image.zip` と `nano-image-plugin.zip` は `nano-image/` フォルダと一致している必要があります。プラグインの `plugin.json` は、名前と説明を `SKILL.md` から、版を `.claude-plugin/marketplace.json` から取ります。`nano-image/` 内を変更したら、`marketplace.json` の版を上げ（入れてあるプラグインが更新されるように）、2 つの zip を作り直して確認し、コミットしてください。
 
 ```bash
 python3 tools/check_zip.py --build

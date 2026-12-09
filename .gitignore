@@ -9,9 +9,10 @@
 # Generated images and sidecar JSON
 nano-image-outputs/
 
-# Build artifacts; only the skill zip for claude.ai is committed
+# Build artifacts; only the skill zip and the plugin zip are committed
 *.zip
 !/nano-image.zip
+!/nano-image-plugin.zip
 *.skill
 
 # Python / OS
