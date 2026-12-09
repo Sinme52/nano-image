@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-`nano-banana` is a Claude skill that makes images with Google's Nano Banana (Gemini image models). The default model is Nano Banana 3 (`gemini-nano-banana-3`).
+`nano-image` is a Claude skill that makes images with Google's Nano Banana (Gemini image models). The default model is Nano Banana 3 (`gemini-nano-banana-3`).
 
 **It has the same command line as the [gpt-image](https://github.com/Sinme52/gpt-image) skill.** The `generate` / `edit` / `release` subcommands, options, sidecar JSON and success/error JSON are the same, so tools that call the gpt-image script (such as pose-doll) can generate with Nano Banana instead.
 
@@ -14,9 +14,9 @@ English | [日本語](README.ja.md)
 ## Layout
 
 ```
-nano-banana/
+nano-image/
 ├── SKILL.md                   # instructions for Claude
-├── scripts/nano_banana.py     # generate / edit / release
+├── scripts/nano_image.py     # generate / edit / release
 └── .env.example
 ```
 
@@ -24,10 +24,10 @@ nano-banana/
 
 ### claude.ai
 
-1. Download [`nano-banana.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-banana.zip), or build it from the `nano-banana` folder:
+1. Download [`nano-image.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image.zip), or build it from the `nano-image` folder:
 
    ```bash
-   zip -r nano-banana.zip nano-banana -x '*/.env' '*/__pycache__/*' '*.DS_Store'
+   zip -r nano-image.zip nano-image -x '*/.env' '*/__pycache__/*' '*.DS_Store'
    ```
 
 2. Upload it in Settings > Capabilities > Skills
@@ -36,7 +36,7 @@ nano-banana/
 ### Claude Code (local)
 
 ```bash
-cp -r nano-banana ~/.claude/skills/
+cp -r nano-image ~/.claude/skills/
 ```
 
 ## API key
@@ -55,17 +55,17 @@ Ask Claude, for example "make a picture of ... with Nano Banana". You can also r
 
 ```bash
 # Draft (medium = 1K)
-python3 nano-banana/scripts/nano_banana.py generate --prompt "..." --size 16:9
+python3 nano-image/scripts/nano_image.py generate --prompt "..." --size 16:9
 
 # From reference images. Refer to the inputs as IMAGE 1, IMAGE 2, ... in the prompt
-python3 nano-banana/scripts/nano_banana.py edit --image character.png --image pose.png \
+python3 nano-image/scripts/nano_image.py edit --image character.png --image pose.png \
   --prompt "Draw the character from IMAGE 1 in the pose of IMAGE 2 ..." --release-prompt "a knight walking to the left"
 
 # Release (xhigh = 4K). The prompt and shape come from the draft's sidecar JSON
-python3 nano-banana/scripts/nano_banana.py release --image nano-banana-outputs/draft-xxxx.png
+python3 nano-image/scripts/nano_image.py release --image nano-image-outputs/draft-xxxx.png
 
 # Upscale to 8K without changing the picture
-python3 nano-banana/scripts/nano_banana.py release --image draft.png --mode upscale --quality max
+python3 nano-image/scripts/nano_image.py release --image draft.png --mode upscale --quality max
 ```
 
 ### Options that mean something different from gpt-image
@@ -83,7 +83,7 @@ python3 nano-banana/scripts/nano_banana.py release --image draft.png --mode upsc
 pose-doll takes another image script through the `GPT_IMAGE_SCRIPT` environment variable:
 
 ```bash
-GPT_IMAGE_SCRIPT=~/.claude/skills/nano-banana/scripts/nano_banana.py \
+GPT_IMAGE_SCRIPT=~/.claude/skills/nano-image/scripts/nano_image.py \
   python3 <pose-doll>/scripts/pose2image.py ...
 ```
 
@@ -97,7 +97,7 @@ The tests run the CLI against a local mock of the Gemini API (no network, no cos
 python3 -m unittest discover -s tests
 ```
 
-`nano-banana.zip` must match the `nano-banana/` folder. After changing anything in it, rebuild and check the zip, then commit it:
+`nano-image.zip` must match the `nano-image/` folder. After changing anything in it, rebuild and check the zip, then commit it:
 
 ```bash
 python3 tools/check_zip.py --build

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Google Nano Banana (Gemini image model) client for the nano-banana skill.
+"""Google Nano Banana (Gemini image model) client for the nano-image skill.
 
 The command line is the same as the gpt-image skill's scripts/gpt_image.py, so
 tools that call that script (pose-doll and others) can call this one instead,
-for example with GPT_IMAGE_SCRIPT=/path/to/nano-banana/scripts/nano_banana.py.
+for example with GPT_IMAGE_SCRIPT=/path/to/nano-image/scripts/nano_image.py.
 
 Three subcommands, as in gpt-image:
   generate  Draft image from a prompt (default quality: medium).
@@ -113,13 +113,13 @@ def default_out_dir():
     claude_ai_outputs = Path("/mnt/user-data/outputs")
     if claude_ai_outputs.is_dir():
         return claude_ai_outputs
-    return Path.cwd() / "nano-banana-outputs"
+    return Path.cwd() / "nano-image-outputs"
 
 
 def check_model(model):
     if model.startswith(("gpt-image", "dall-e", "chatgpt-image")):
         raise SkillError(
-            f"'{model}' is an OpenAI model; this is the nano-banana skill. "
+            f"'{model}' is an OpenAI model; this is the nano-image skill. "
             "Use the gpt-image skill for it, or pass a Gemini image model ID "
             f"(default: {DEFAULT_MODEL})."
         )

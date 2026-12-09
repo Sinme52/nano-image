@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check that nano-banana.zip matches the nano-banana/ skill folder.
+"""Check that nano-image.zip matches the nano-image/ skill folder.
 
   python3 tools/check_zip.py          check (exit 1 on any problem)
-  python3 tools/check_zip.py --build  rebuild nano-banana.zip from the folder, then check
+  python3 tools/check_zip.py --build  rebuild nano-image.zip from the folder, then check
 
 Checks:
-  - the zip holds exactly the files in nano-banana/ (minus .env, caches, OS files),
-    under a single top-level nano-banana/ folder, with identical contents
+  - the zip holds exactly the files in nano-image/ (minus .env, caches, OS files),
+    under a single top-level nano-image/ folder, with identical contents
   - SKILL.md has a frontmatter name matching the folder and a description
   - no .env file and no Google API key-like strings are in the zip
 
@@ -20,8 +20,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "nano-banana"
-ZIP_PATH = ROOT / "nano-banana.zip"
+SKILL_DIR = ROOT / "nano-image"
+ZIP_PATH = ROOT / "nano-image.zip"
 
 EXCLUDED_NAMES = {".env", ".DS_Store"}
 EXCLUDED_DIRS = {"__pycache__"}
@@ -114,7 +114,7 @@ def main():
         print(f"{ZIP_PATH.name} does not match {SKILL_DIR.name}/:")
         for p in problems:
             print(f"  - {p}")
-        print("Fix: python3 tools/check_zip.py --build, then commit nano-banana.zip")
+        print("Fix: python3 tools/check_zip.py --build, then commit nano-image.zip")
         return 1
     print(f"{ZIP_PATH.name} OK ({len(skill_files())} files match {SKILL_DIR.name}/)")
     return 0

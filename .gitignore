@@ -7,11 +7,11 @@
 !**/.env.example
 
 # Generated images and sidecar JSON
-nano-banana-outputs/
+nano-image-outputs/
 
 # Build artifacts; only the skill zip for claude.ai is committed
 *.zip
-!/nano-banana.zip
+!/nano-image.zip
 *.skill
 
 # Python / OS

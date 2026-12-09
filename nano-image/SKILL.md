@@ -1,13 +1,13 @@
 ---
-name: nano-banana
+name: nano-image
 description: Google の Nano Banana（Gemini の画像モデル。既定は Nano Banana 3 の gemini-nano-banana-3）を API で呼び出して画像を生成・編集・仕上げするスキル。「Nano Banana で」「Gemini で画像を作って」「Google の画像生成で」と言われたとき、または 8K の大きな画像・安い 1K 画像を大量に・Google 検索で調べた実在の物の絵が欲しいときに使う。コマンドは gpt-image スキルの scripts/gpt_image.py と同じ（generate / edit / release、同じオプション、同じ JSON 出力）なので、pose-doll などの gpt-image を呼ぶツールからも、GPT_IMAGE_SCRIPT にこのスキルのスクリプトを指定すれば Nano Banana で生成できる。通常は medium（1K）で下書きを作り、「リリース用」「本番用」「最終版」「高品質で仕上げて」と言われたら release で xhigh（4K）に仕上げる。Use this skill to generate or edit images with Google's Nano Banana (Gemini image models) through the same command line as the gpt-image skill.
 ---
 
 # Nano Banana 画像生成
 
-Google の Gemini API（Interactions API）を `scripts/nano_banana.py` から呼び出して画像を作る。Python 標準ライブラリだけで動くので pip install は不要。
+Google の Gemini API（Interactions API）を `scripts/nano_image.py` から呼び出して画像を作る。Python 標準ライブラリだけで動くので pip install は不要。
 
-**コマンドは gpt-image スキルの `gpt_image.py` と同じ。** サブコマンド（`generate` / `edit` / `release`）、オプション名、出力先、サイドカー JSON、成功時・失敗時の JSON は共通。gpt-image 用に書いたコマンドの `gpt_image.py` を `nano_banana.py` に置き換えれば、そのまま動く。
+**コマンドは gpt-image スキルの `gpt_image.py` と同じ。** サブコマンド（`generate` / `edit` / `release`）、オプション名、出力先、サイドカー JSON、成功時・失敗時の JSON は共通。gpt-image 用に書いたコマンドの `gpt_image.py` を `nano_image.py` に置き換えれば、そのまま動く。
 
 ワークフローも gpt-image と同じ 2 段階。
 
@@ -37,13 +37,13 @@ Google の Gemini API（Interactions API）を `scripts/nano_banana.py` から�
 - API キーは環境変数 `GEMINI_API_KEY` から読む。無い場合はスキルフォルダ直下の `.env`、次にスクリプトを実行したディレクトリの `.env` を読む（書式は `GEMINI_API_KEY=...`）。キーは Google AI Studio で作る。キーの値は会話に表示しないこと。ユーザーにチャットへキーを貼ってもらうのも避ける。
 - Nano Banana 3 は Gemini API の**有料枠**でだけ使える（無料枠なし）。
 - claude.ai で使う場合、`generativelanguage.googleapis.com` へのネットワーク通信が許可されている必要がある。
-- スクリプトのパスはこの SKILL.md と同じフォルダの `scripts/nano_banana.py`。以下 `$SKILL` はこのスキルのフォルダを指す。
+- スクリプトのパスはこの SKILL.md と同じフォルダの `scripts/nano_image.py`。以下 `$SKILL` はこのスキルのフォルダを指す。
 - 作った画像には Google の見えない透かし（SynthID）と C2PA の情報が入る。
 
 ## 1. 下書きを作る（通常）
 
 ```bash
-python3 $SKILL/scripts/nano_banana.py generate \
+python3 $SKILL/scripts/nano_image.py generate \
   --prompt "<英語または日本語の詳細なプロンプト>" \
   --size 1024x1024
 ```
@@ -52,13 +52,13 @@ python3 $SKILL/scripts/nano_banana.py generate \
 - 形：正方形 `1024x1024`、横長 `1536x1024`（3:2）や `16:9`、縦長 `1024x1536`（2:3）や `9:16`。用途から選ぶ。
 - 透過背景が必要なら `--background transparent`（png のみ）。
 - 複数案が欲しいと言われたら `--n 2` など。
-- 出力先は claude.ai では `/mnt/user-data/outputs`、それ以外ではカレントの `nano-banana-outputs/`。`--out-dir` で変更できる。
+- 出力先は claude.ai では `/mnt/user-data/outputs`、それ以外ではカレントの `nano-image-outputs/`。`--out-dir` で変更できる。
 - プロンプトの書き方は gpt-image スキルと同じ（被写体、構図、画風、光と色、雰囲気、入れる文字は正確な文言を引用符で）。日本語の文字をきれいに描けるかは公式に案内がないので、文字入れを頼まれたら崩れる可能性を一言添える。小さい文字は 1K だとぼやけやすいので、文字が多い絵は `--quality high`（2K）を勧める。
 
 ## 2. 参照画像を使って作る（edit）
 
 ```bash
-python3 $SKILL/scripts/nano_banana.py edit \
+python3 $SKILL/scripts/nano_image.py edit \
   --image <画像1> --image <画像2> [--image <画像3> ...] \
   --prompt "<各画像の役割と、作りたい画像の説明>" \
   [--n 2] [--background transparent] [--size 1024x1024] \
@@ -72,7 +72,7 @@ python3 $SKILL/scripts/nano_banana.py edit \
 ## 3. リリース用に仕上げる
 
 ```bash
-python3 $SKILL/scripts/nano_banana.py release --image <下書き画像のパス>
+python3 $SKILL/scripts/nano_image.py release --image <下書き画像のパス>
 ```
 
 - 既定の `--mode edit` は、下書き画像そのものを入力にして、構図・被写体・色・文字を保ったまま `xhigh`（4K）で描き直す。
@@ -87,7 +87,7 @@ python3 $SKILL/scripts/nano_banana.py release --image <下書き画像のパス>
 gpt-image スキルのスクリプトを呼ぶツールは、環境変数 `GPT_IMAGE_SCRIPT` にこのスキルのスクリプトを指定すると、Nano Banana で生成する。
 
 ```bash
-GPT_IMAGE_SCRIPT=$SKILL/scripts/nano_banana.py python3 <pose-doll>/scripts/pose2image.py ...
+GPT_IMAGE_SCRIPT=$SKILL/scripts/nano_image.py python3 <pose-doll>/scripts/pose2image.py ...
 ```
 
 - pose-doll が付ける `--model` を省略すれば Nano Banana 3 になる。前のコマを gpt-image で作っていて `--model gpt-image-...` を渡すとエラーになるので、そのときは `--model` を外すか Gemini のモデル ID にする。

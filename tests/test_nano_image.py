@@ -1,4 +1,4 @@
-"""Tests for nano-banana/scripts/nano_banana.py against a local mock of the Gemini Interactions API
+"""Tests for nano-image/scripts/nano_image.py against a local mock of the Gemini Interactions API
 (no network, no cost), plus checks that its command line matches the gpt-image skill's.
 
 Run: python3 -m unittest discover -s tests
@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "nano-banana" / "scripts" / "nano_banana.py"
+SCRIPT = ROOT / "nano-image" / "scripts" / "nano_image.py"
 
 
 def png_bytes(w, h):
@@ -299,10 +299,10 @@ GPT_IMAGE_CLI = {
 
 
 class SameInterfaceAsGptImage(unittest.TestCase):
-    """Every option gpt_image.py takes must be accepted by nano_banana.py, with the same defaults."""
+    """Every option gpt_image.py takes must be accepted by nano_image.py, with the same defaults."""
 
     def test_options_are_a_superset(self):
-        parser = load(SCRIPT, "nano_banana").build_parser()
+        parser = load(SCRIPT, "nano_image").build_parser()
         sub = next(a for a in parser._actions if a.__class__.__name__ == "_SubParsersAction").choices
         self.assertEqual(set(GPT_IMAGE_CLI), set(sub))
         for cmd, options in GPT_IMAGE_CLI.items():

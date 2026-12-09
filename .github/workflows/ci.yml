@@ -26,7 +26,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   skill-zip:
-    name: Skill zip matches nano-banana/
+    name: Skill zip matches nano-image/
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

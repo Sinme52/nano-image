@@ -2,7 +2,7 @@
 
 [English](README.md) | 日本語
 
-Claude から Google の Nano Banana（Gemini の画像モデル）を呼び出して画像を作る Claude スキル `nano-banana` です。既定のモデルは Nano Banana 3（`gemini-nano-banana-3`）です。
+Claude から Google の Nano Banana（Gemini の画像モデル）を呼び出して画像を作る Claude スキル `nano-image` です。既定のモデルは Nano Banana 3（`gemini-nano-banana-3`）です。
 
 **コマンドは [gpt-image](https://github.com/Sinme52/gpt-image) スキルと同じです。** `generate` / `edit` / `release` のサブコマンド、オプション、サイドカー JSON、成功時・失敗時の JSON が共通なので、pose-doll のように gpt-image のスクリプトを呼ぶツールからも、そのまま Nano Banana で生成できます。
 
@@ -14,9 +14,9 @@ Claude から Google の Nano Banana（Gemini の画像モデル）を呼び出�
 ## 構成
 
 ```
-nano-banana/
+nano-image/
 ├── SKILL.md                   # Claude 向けの手順
-├── scripts/nano_banana.py     # generate / edit / release
+├── scripts/nano_image.py     # generate / edit / release
 └── .env.example
 ```
 
@@ -24,10 +24,10 @@ nano-banana/
 
 ### claude.ai
 
-1. このリポジトリの [`nano-banana.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-banana.zip) をダウンロードする。または `nano-banana` フォルダから自分で zip を作る
+1. このリポジトリの [`nano-image.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image.zip) をダウンロードする。または `nano-image` フォルダから自分で zip を作る
 
    ```bash
-   zip -r nano-banana.zip nano-banana -x '*/.env' '*/__pycache__/*' '*.DS_Store'
+   zip -r nano-image.zip nano-image -x '*/.env' '*/__pycache__/*' '*.DS_Store'
    ```
 
 2. claude.ai の 設定 > 機能 > スキル から zip をアップロード
@@ -36,7 +36,7 @@ nano-banana/
 ### Claude Code（ローカル）
 
 ```bash
-cp -r nano-banana ~/.claude/skills/
+cp -r nano-image ~/.claude/skills/
 ```
 
 ## API キーの設定
@@ -55,17 +55,17 @@ Claude に「Nano Banana で〜を作って」と頼むだけで使えます。�
 
 ```bash
 # 下書き (medium = 1K)
-python3 nano-banana/scripts/nano_banana.py generate --prompt "..." --size 16:9
+python3 nano-image/scripts/nano_image.py generate --prompt "..." --size 16:9
 
 # 参照画像を使って作る。入力画像はプロンプトの中で IMAGE 1, IMAGE 2 ... と呼ぶ
-python3 nano-banana/scripts/nano_banana.py edit --image character.png --image pose.png \
+python3 nano-image/scripts/nano_image.py edit --image character.png --image pose.png \
   --prompt "Draw the character from IMAGE 1 in the pose of IMAGE 2 ..." --release-prompt "a knight walking to the left"
 
 # リリース (xhigh = 4K)。プロンプトと形は下書きのサイドカー JSON から引き継ぐ
-python3 nano-banana/scripts/nano_banana.py release --image nano-banana-outputs/draft-xxxx.png
+python3 nano-image/scripts/nano_image.py release --image nano-image-outputs/draft-xxxx.png
 
 # 絵を変えずに 8K へ拡大
-python3 nano-banana/scripts/nano_banana.py release --image draft.png --mode upscale --quality max
+python3 nano-image/scripts/nano_image.py release --image draft.png --mode upscale --quality max
 ```
 
 ### gpt-image と意味が違うオプション
@@ -83,7 +83,7 @@ python3 nano-banana/scripts/nano_banana.py release --image draft.png --mode upsc
 pose-doll は環境変数 `GPT_IMAGE_SCRIPT` で画像生成のスクリプトを差し替えられます。
 
 ```bash
-GPT_IMAGE_SCRIPT=~/.claude/skills/nano-banana/scripts/nano_banana.py \
+GPT_IMAGE_SCRIPT=~/.claude/skills/nano-image/scripts/nano_image.py \
   python3 <pose-doll>/scripts/pose2image.py ...
 ```
 
@@ -97,7 +97,7 @@ Gemini API を模した手元のサーバーに対して、送信内容と保存
 python3 -m unittest discover -s tests
 ```
 
-`nano-banana.zip` は `nano-banana/` フォルダと一致している必要があります。`nano-banana/` 内を変更したら、zip を作り直して確認し、コミットしてください。
+`nano-image.zip` は `nano-image/` フォルダと一致している必要があります。`nano-image/` 内を変更したら、zip を作り直して確認し、コミットしてください。
 
 ```bash
 python3 tools/check_zip.py --build
