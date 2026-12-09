@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "nano-image",
-      "description": "Generate and edit images with Google's Nano Banana (Gemini image models, default Nano Banana 3) through the same command line as the gpt-image skill, so tools such as pose-doll can use it through GPT_IMAGE_SCRIPT.",
-      "version": "1.0.0",
+      "description": "Google の Nano Banana（既定は Nano Banana 3）を API で呼び出して、画像を生成・編集・仕上げする。コマンドは gpt-image スキルと同じなので、pose-doll などからも GPT_IMAGE_SCRIPT で使える。Generate and edit images with Google's Nano Banana through the same command line as the gpt-image skill.",
+      "version": "1.0.1",
       "author": {
         "name": "Sinme52"
       },
@@ -17,10 +17,17 @@
       "repository": "https://github.com/Sinme52/nano-image",
       "license": "MIT",
       "category": "design",
-      "keywords": ["image-generation", "nano-banana", "gemini", "gpt-image"],
+      "keywords": [
+        "image-generation",
+        "nano-banana",
+        "gemini",
+        "gpt-image"
+      ],
       "source": "./",
       "strict": false,
-      "skills": ["./nano-image"]
+      "skills": [
+        "./nano-image"
+      ]
     }
   ]
 }

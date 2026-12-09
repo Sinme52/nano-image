@@ -5,9 +5,9 @@
   python3 tools/check_zip.py --build  rebuild both zips from the folder, then check
 
 nano-image.zip        the skill as a plugin: .claude-plugin/plugin.json and
-                      skills/nano-image/... (plugin.json takes its name and description
-                      from SKILL.md, and its version and other details from
-                      .claude-plugin/marketplace.json)
+                      skills/nano-image/... (plugin.json takes its name from SKILL.md,
+                      and its description (500 characters at most), version and
+                      other details from .claude-plugin/marketplace.json)
 nano-image-skill.zip  the skill alone: nano-image/SKILL.md, nano-image/scripts/...
                       (for the claude.ai Skills upload)
 
@@ -34,6 +34,7 @@ ZIP_PATH = ROOT / "nano-image-skill.zip"
 PLUGIN_ZIP_PATH = ROOT / "nano-image.zip"
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 PLUGIN_FIELDS = ("version", "author", "homepage", "repository", "license", "keywords")
+MAX_PLUGIN_DESCRIPTION = 500  # the Claude apps refuse a plugin whose description is longer
 
 EXCLUDED_NAMES = {".env", ".DS_Store"}
 EXCLUDED_DIRS = {"__pycache__"}
@@ -75,8 +76,10 @@ def marketplace_entry():
 
 
 def plugin_json():
+    # The SKILL.md description is long (it tells Claude when to use the skill), so the
+    # plugin uses the short description from marketplace.json.
     meta, entry = skill_meta(), marketplace_entry() or {}
-    manifest = {"name": meta.get("name", ""), "description": meta.get("description", "")}
+    manifest = {"name": meta.get("name", ""), "description": entry.get("description", "")}
     manifest.update({k: entry[k] for k in PLUGIN_FIELDS if k in entry})
     return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
@@ -153,6 +156,9 @@ def check():
         problems.append(f"{MARKETPLACE.name}: skills should list ./{SKILL_DIR.name}")
     elif not entry.get("version"):
         problems.append(f"{MARKETPLACE.name}: the plugin has no version")
+    elif not 0 < len(entry.get("description", "")) <= MAX_PLUGIN_DESCRIPTION:
+        problems.append(f"{MARKETPLACE.name}: the plugin description must be 1 to "
+                        f"{MAX_PLUGIN_DESCRIPTION} characters (now {len(entry.get('description', ''))})")
 
     problems += check_zip(ZIP_PATH, skill_files(), f"{SKILL_DIR.name}/")
     problems += check_zip(PLUGIN_ZIP_PATH, plugin_files(), f"skills/{SKILL_DIR.name}/")

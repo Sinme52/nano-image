@@ -124,7 +124,7 @@ The tests run the CLI against a local mock of the Gemini API (no network, no cos
 python3 -m unittest discover -s tests
 ```
 
-`nano-image-skill.zip` and `nano-image.zip` must match the `nano-image/` folder. The plugin's `plugin.json` takes its name and description from `SKILL.md` and its version from `.claude-plugin/marketplace.json`. After changing anything in `nano-image/`, raise the version in `marketplace.json` (so installed plugins pick up the change), rebuild and check both zips, then commit them:
+`nano-image-skill.zip` and `nano-image.zip` must match the `nano-image/` folder. The plugin's `plugin.json` takes its name from `SKILL.md`, and its description (500 characters at most, as the Claude apps require) and version from `.claude-plugin/marketplace.json`. After changing anything in `nano-image/`, raise the version in `marketplace.json` (so installed plugins pick up the change), rebuild and check both zips, then commit them:
 
 ```bash
 python3 tools/check_zip.py --build
