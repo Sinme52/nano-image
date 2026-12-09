@@ -124,7 +124,7 @@ Gemini API を模した手元のサーバーに対して、送信内容と保存
 python3 -m unittest discover -s tests
 ```
 
-`nano-image-skill.zip` と `nano-image.zip` は `nano-image/` フォルダと一致している必要があります。プラグインの `plugin.json` は、名前と説明を `SKILL.md` から、版を `.claude-plugin/marketplace.json` から取ります。`nano-image/` 内を変更したら、`marketplace.json` の版を上げ（入れてあるプラグインが更新されるように）、2 つの zip を作り直して確認し、コミットしてください。
+`nano-image-skill.zip` と `nano-image.zip` は `nano-image/` フォルダと一致している必要があります。プラグインの `plugin.json` は、名前を `SKILL.md` から、説明（Claude のアプリの決まりで 500 字まで）と版を `.claude-plugin/marketplace.json` から取ります。`nano-image/` 内を変更したら、`marketplace.json` の版を上げ（入れてあるプラグインが更新されるように）、2 つの zip を作り直して確認し、コミットしてください。
 
 ```bash
 python3 tools/check_zip.py --build
