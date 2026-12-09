@@ -24,10 +24,10 @@ nano-image/
 
 ### claude.ai
 
-1. Download [`nano-image.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image.zip), or build it from the `nano-image` folder:
+1. Download the skill zip [`nano-image-skill.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image-skill.zip), or build it from the `nano-image` folder:
 
    ```bash
-   zip -r nano-image.zip nano-image -x '*/.env' '*/__pycache__/*' '*.DS_Store'
+   zip -r nano-image-skill.zip nano-image -x '*/.env' '*/__pycache__/*' '*.DS_Store'
    ```
 
 2. Upload it in Settings > Capabilities > Skills
@@ -50,7 +50,7 @@ On Claude Code older than 2.1.275, add the marketplace first:
 
 ### Plugin zip
 
-Where a plugin zip is asked for, use [`nano-image-plugin.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image-plugin.zip). It holds the same skill as a plugin:
+Where a plugin zip is asked for, use [`nano-image.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image.zip). It holds the same skill as a plugin:
 
 ```
 .claude-plugin/plugin.json
@@ -124,7 +124,7 @@ The tests run the CLI against a local mock of the Gemini API (no network, no cos
 python3 -m unittest discover -s tests
 ```
 
-`nano-image.zip` and `nano-image-plugin.zip` must match the `nano-image/` folder. The plugin's `plugin.json` takes its name and description from `SKILL.md` and its version from `.claude-plugin/marketplace.json`. After changing anything in `nano-image/`, raise the version in `marketplace.json` (so installed plugins pick up the change), rebuild and check both zips, then commit them:
+`nano-image-skill.zip` and `nano-image.zip` must match the `nano-image/` folder. The plugin's `plugin.json` takes its name and description from `SKILL.md` and its version from `.claude-plugin/marketplace.json`. After changing anything in `nano-image/`, raise the version in `marketplace.json` (so installed plugins pick up the change), rebuild and check both zips, then commit them:
 
 ```bash
 python3 tools/check_zip.py --build
