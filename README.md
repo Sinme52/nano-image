@@ -33,6 +33,32 @@ nano-image/
 2. Upload it in Settings > Capabilities > Skills
 3. Allow network egress to `generativelanguage.googleapis.com` in Settings > Capabilities
 
+### Claude Code (plugin)
+
+This repository is also a plugin marketplace. In Claude Code:
+
+```text
+/plugin install nano-image --marketplace Sinme52/nano-image
+```
+
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```text
+/plugin marketplace add Sinme52/nano-image
+/plugin install nano-image@nano-image
+```
+
+### Plugin zip
+
+Where a plugin zip is asked for, use [`nano-image-plugin.zip`](https://github.com/Sinme52/nano-image/raw/main/nano-image-plugin.zip). It holds the same skill as a plugin:
+
+```
+.claude-plugin/plugin.json
+skills/nano-image/SKILL.md
+skills/nano-image/scripts/nano_image.py
+skills/nano-image/.env.example
+```
+
 ### Claude Code (local)
 
 ```bash
@@ -98,7 +124,7 @@ The tests run the CLI against a local mock of the Gemini API (no network, no cos
 python3 -m unittest discover -s tests
 ```
 
-`nano-image.zip` must match the `nano-image/` folder. After changing anything in it, rebuild and check the zip, then commit it:
+`nano-image.zip` and `nano-image-plugin.zip` must match the `nano-image/` folder. The plugin's `plugin.json` takes its name and description from `SKILL.md` and its version from `.claude-plugin/marketplace.json`. After changing anything in `nano-image/`, raise the version in `marketplace.json` (so installed plugins pick up the change), rebuild and check both zips, then commit them:
 
 ```bash
 python3 tools/check_zip.py --build
